@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lonzo</title>
+    <link rel="icon" type="image/png" href="img/loatus.png" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <style>
+    :root {
+      --primary-color: #1a237e;
+      --secondary-color: #283593;
+      --accent-color: #3949ab;
+      --light-color: #e8eaf6;
+      --dark-color: #0d1450;
+      --text-color: #333333;
+      --light-text: #f5f5f5;
+      --border-radius: 8px;
+      --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: "Open Sans", sans-serif;
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 600;
+    }
+
+    .container-nav2 {
+      background-color: var(--primary-color);
+      color: var(--light-text);
+      align-items: center;
+      padding: 10px;
+      width: 100%;
+      justify-content: space-around;
+      font-size: 14px;
+    }
+
+    .container-nav2 p {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .container-nav2 i {
+      margin-right: 8px;
+      color: var(--light-color);
+    }
+
+    .custom-navbar {
+      background-color: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 10px 0;
+      transition: var(--transition);
+    }
+
+    .navbar-brand img {
+      height: 50px;
+      transition: var(--transition);
+    }
+
+    .nav-link {
+      color: var(--text-color) !important;
+      font-weight: 500;
+      font-size: 16px;
+      padding: 8px 15px !important;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: var(--primary-color) !important;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 50%;
+      background-color: var(--primary-color);
+      transition: var(--transition);
+      transform: translateX(-50%);
+    }
+
+    .nav-link:hover::after {
+      width: 70%;
+    }
+
+    .custom-cta {
+      background-color: var(--primary-color) !important;
+      color: white !important;
+      border-radius: var(--border-radius);
+      padding: 10px 20px !important;
+      font-weight: 500;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .custom-cta:hover {
+      background-color: var(--secondary-color) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-toggler {
+      border: none;
+      padding: 5px 10px;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: none;
+    }
+
+    @media (max-width: 991px) {
+      .navbar-collapse {
+        margin-top: 15px;
+      }
+
+      .nav-link {
+        padding: 10px 0 !important;
+      }
+
+      .custom-cta {
+        margin-top: 15px;
+        display: inline-block;
+      }
+    }
+
+    .carousel {
+      position: relative;
+    }
+
+    .carousel-inner {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .carousel-item {
+      position: relative;
+      display: none;
+      width: 100%;
+    }
+
+    .carousel-item.active {
+      display: block;
+    }
+
+    .carousel-caption {
+      position: absolute;
+      right: 15%;
+      bottom: 1.25rem;
+      left: 15%;
+      padding-top: 1.25rem;
+      padding-bottom: 1.25rem;
+      color: #fff;
+      text-align: center;
+    }
+
+    .carousel-indicators {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      padding: 0;
+      margin-right: 15%;
+      margin-bottom: 1rem;
+      margin-left: 15%;
+      list-style: none;
+    }
+
+    .carousel-indicators {
+      box-sizing: content-box;
+      flex: 0 1 auto;
+      width: 30px;
+      height: 3px;
+      padding: 0;
+      margin-right: 3px;
+      margin-left: 3px;
+      cursor: pointer;
+      background-color: #fff;
+      border: 0;
+    }
+
+    .carousel-indicators .active {
+      opacity: 1;
+    }
+    .carousel-control-next {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 15%;
+      padding: 0;
+      color: #fff;
+      text-align: center;
+      background: none;
+      border: 0;
+    }
+    .carousel-control-next:focus {
+      color: #fff;
+      text-decoration: none;
+      outline: 0;
+      opacity: 0.9;
+    }
+    .carousel-control-next-icon {
+      display: inline-block;
+      width: 2rem;
+      height: 2rem;
+      background-repeat: no-repeat;
+      background-position: 50%;
+      background-size: 100%;
+    }
+
+    .carousel-item img {
+      height: 100vh;
+      object-fit: cover;
+    }
+
+    .carousel-caption h5 {
+      font-size: 32px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      margin-top: 20px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .carousel-caption p {
+      font-size: 22px;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .carousel-caption .lead-text {
+      font-size: 50px;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .carousel-item::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    .carousel-caption {
+      z-index: 2;
+    }
+
+    .categories-section {
+      padding: 60px 0;
+      background-color: #f8f9fa;
+    }
+
+    .section-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--primary-color);
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      width: 80px;
+      height: 3px;
+      background-color: var(--accent-color);
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .category-item {
+      text-align: center;
+      padding: 20px;
+      transition: var(--transition);
+      border-radius: var(--border-radius);
+    }
+
+    .category-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--box-shadow);
+    }
+
+    .category-item img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      border: 3px solid var(--light-color);
+    }
+
+    .category-item p {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--primary-color);
+      margin: 0;
+    }
+
+    .section-heading {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary-color);
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .section-heading::after {
+      content: "";
+      position: absolute;
+      width: 80px;
+      height: 3px;
+      background-color: var(--accent-color);
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .property-card {
+      overflow: hidden;
+      box-shadow: var(--box-shadow);
+      transition: var(--transition);
+      background-color: #fff;
+      position: relative;
+      border-radius: var(--border-radius);
+      border: none;
+    }
+
+    .property-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .property-image img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .price-tag {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      border-radius: var(--border-radius);
+      background-color: var(--primary-color);
+      color: #fff;
+      padding: 6px 14px;
+      font-size: 16px;
+      font-weight: 600;
+      z-index: 10;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary-color);
+      margin: 10px 15px 5px;
+    }
+
+    .card-location {
+      font-size: 14px;
+      color: #666;
+      margin: 0 15px 15px;
+      display: flex;
+      align-items: center;
+    }
+
+    .card-location i {
+      margin-right: 5px;
+      color: var(--accent-color);
+    }
+
+    .property-features {
+      display: flex;
+      justify-content: space-between;
+      margin: 0 15px 15px;
+      padding: 10px 0;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .feature img {
+      width: 20px;
+      height: 20px;
+      margin-right: 5px;
+    }
+
+    .view-btn {
+      background-color: var(--primary-color);
+      border: none;
+      border-radius: var(--border-radius);
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #fff;
+      margin: 0 15px 15px;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .sale-btn {
+      background-color: var(--accent-color);
+      border: none;
+      border-radius: var(--border-radius);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #fff;
+      margin: 15px 15px 5px;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .view-btn:hover {
+      background-color: var(--secondary-color);
+      transform: translateY(-2px);
+    }
+
+    .view-all-btn {
+      background-color: var(--primary-color);
+      border: none;
+      border-radius: var(--border-radius);
+      padding: 12px 30px;
+      font-size: 16px;
+      font-weight: 500;
+      color: #fff;
+      display: block;
+      margin: 40px auto 0;
+      text-decoration: none;
+      transition: var(--transition);
+      text-align: center;
+      width: fit-content;
+    }
+
+    .view-all-btn:hover {
+      background-color: var(--secondary-color);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero {
+      background: linear-gradient(
+          rgba(26, 35, 126, 0.8),
+          rgba(26, 35, 126, 0.8)
+        ),
+        url("https://atushomes.com/assets/img/building%20exterioir2.jpg")
+          center/cover;
+      color: white;
+      text-align: center;
+      padding: 6rem 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    section {
+      width: 100%;
+      margin: 3rem auto;
+      padding: 2rem;
+      background: white;
+    }
+
+    .about-section {
+      padding: 80px 0;
+    }
+
+    .about-section h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+    }
+
+    .about-section .lead {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--primary-color);
+      margin-bottom: 10px;
+    }
+
+    .stats-container {
+      background-color: var(--light-color);
+      border-radius: var(--border-radius);
+      padding: 20px;
+      margin: 30px 0;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 15px;
+    }
+
+    .stat-number {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 16px;
+      color: var(--text-color);
+    }
+
+    .team-section {
+      padding: 80px 0;
+      background-color: #f8f9fa;
+    }
+
+    .team-card {
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--box-shadow);
+      transition: var(--transition);
+      margin-bottom: 30px;
+    }
+
+    .team-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .team-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .team-info {
+      padding: 20px;
+      background-color: var(--primary-color);
+      color: white;
+      text-align: center;
+    }
+
+    .team-info h5 {
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+
+    .team-info p {
+      font-size: 14px;
+      margin-bottom: 15px;
+      opacity: 0.9;
+    }
+
+    .team-btn {
+      background-color: white;
+      color: var(--primary-color);
+      border: none;
+      border-radius: var(--border-radius);
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .team-btn:hover {
+      background-color: var(--light-color);
+    }
+
+    .cta-section {
+      background: linear-gradient(
+          rgba(26, 35, 126, 0.9),
+          rgba(26, 35, 126, 0.9)
+        ),
+        url("https://atushomes.com/assets/img/blogs.jpg") center/cover;
+      color: white;
+      padding: 70px 20px;
+      text-align: left;
+      width: 90%;
+      margin: 40px auto;
+      border-radius: var(--border-radius);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0 0 15px 0;
+    }
+
+    .cta-section p {
+      font-size: 16px;
+      margin: 0 0 20px 0;
+      line-height: 1.6;
+    }
+
+    .cta-btn {
+      background-color: #ffffff;
+      color: var(--primary-color);
+      border: none;
+      padding: 12px 24px;
+      border-radius: var(--border-radius);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cta-btn:hover {
+      background-color: var(--light-color);
+      transform: translateY(-2px);
+    }
+
+    .testimonials-section {
+      padding: 80px 0;
+      background-color: white;
+    }
+
+    .testimonial-card {
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 25px;
+      height: 100%;
+      transition: var(--transition);
+      border-top: 4px solid var(--primary-color);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .testimonial-card .card-text {
+      font-style: italic;
+      line-height: 1.7;
+      position: relative;
+    }
+
+    .testimonial-card .card-text::before {
+      content: '"';
+      font-size: 60px;
+      color: var(--light-color);
+      position: absolute;
+      top: -20px;
+      left: -10px;
+      opacity: 0.7;
+    }
+
+    .blog-section {
+      padding: 80px 0;
+      background-color: #f8f9fa;
+    }
+
+    .blog-card {
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--box-shadow);
+      transition: var(--transition);
+      height: 100%;
+      background-color: white;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .blog-card .card-body {
+      padding: 20px;
+    }
+
+    .blog-card .text-muted {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .blog-card .card-title {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: var(--primary-color);
+    }
+
+    .blog-card .card-text {
+      font-size: 14px;
+      color: #666;
+    }
+
+    footer {
+      background-color: var(--primary-color);
+      color: var(--light-text);
+      padding: 60px 0 20px;
+    }
+
+    footer h5 {
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: var(--light-text);
+      font-size: 18px;
+    }
+
+    footer p,
+    footer li {
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    footer a {
+      color: var(--light-text);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    footer a:hover {
+      color: var(--light-color);
+      text-decoration: underline;
+    }
+
+    .sub {
+      background-color: white;
+      color: var(--primary-color);
+      border: none;
+      padding: 10px 15px;
+      border-radius: var(--border-radius);
+      width: 100%;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .sub:hover {
+      background-color: var(--light-color);
+    }
+
+    footer .form-control {
+      background-color: white;
+      border: 1px solid #ddd;
+      color: var(--text-color);
+      margin-bottom: 10px;
+    }
+
+    footer .form-control::placeholder {
+      color: #666;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+
+    .social-icons a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      margin-top: 40px;
+      text-align: center;
+      font-size: 14px;
+      opacity: 0.7;
+    }
+  </style>
+  <body>
+    <div class="container-nav2">
+      <div class="content">
+        <p>
+          <i class="bi bi-flag-fill"></i>Call Us Now 24/7: +2349012131784
+          <i class="bi bi-send-fill"></i>Our Location: 16 Ekoro Oruro River
+          Street Maitama, Abuja <i class="bi bi-send-fill"></i>Connect with Us:
+          atushoomes@gmail.com
+        </p>
+      </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg custom-navbar sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <img src="img/loatus.png" alt="Atus Homes Logo" />
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="#">HOME</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">ABOUT</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">PROPERTIES</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">INVESTMENT</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">BLOG</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">CONTACT</a>
+            </li>
+          </ul>
+
+          <a href="#" class="btn custom-cta">CHECK OUT OUR PROPERTIES</a>
+        </div>
+      </div>
+    </nav>
+
+    <div
+      id="carouselExampleCaptions"
+      class="carousel slide"
+      data-bs-ride="carousel"
+    >
+      <div class="carousel-indicators">
+        <button
+          type="button"
+          data-bs-target="#carouselExampleCaptions"
+          data-bs-slide-to="0"
+          class="active"
+          aria-current="true"
+          aria-label="Slide 1"
+        ></button>
+        <button
+          type="button"
+          data-bs-target="#carouselExampleCaptions"
+          data-bs-slide-to="1"
+          aria-label="Slide 2"
+        ></button>
+        <button
+          type="button"
+          data-bs-target="#carouselExampleCaptions"
+          data-bs-slide-to="2"
+          aria-label="Slide 3"
+        ></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img
+            src="https://atushomes.com/assets/img/slide1.jpg"
+            class="d-block w-100"
+            alt="Modern Property"
+          />
+          <div class="carousel-caption d-none d-md-block">
+            <h5>YOUR DREAM PROPERTY</h5>
+            <p class="lead-text">Our Dedicated Priority</p>
+            <p>
+              Discover the perfect home with ease and confidence. At Atus Homes,
+              we connect you to properties that match your lifestyle and
+              aspirations, bringing expertise and commitment to every step of
+              your journey.
+            </p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img
+            src="https://atushomes.com/assets/img/slide2.jpg"
+            class="d-block w-100"
+            alt="Luxury Interior"
+          />
+          <div class="carousel-caption d-none d-md-block">
+            <h5>FIND YOUR PERFECT SPACE</h5>
+            <p class="lead-text">With Us, It's Personal</p>
+            <p>
+              From cozy apartments to expansive estates, we bring you the finest
+              properties and a personalized approach. Your search starts here,
+              and together, we'll make your dream home a reality.
+            </p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img
+            src="https://atushomes.com/assets/img/slide3.jpg"
+            class="d-block w-100"
+            alt="Beautiful Exterior"
+          />
+          <div class="carousel-caption d-none d-md-block">
+            <h5>YOUR NEXT CHAPTER</h5>
+            <p class="lead-text">Begins With Us</p>
+            <p>
+              We provide more than listings—we offer a pathway to your new home.
+              Our team is dedicated to understanding your needs and guiding you
+              every step of the way toward finding the ideal property.
+            </p>
+          </div>
+        </div>
+      </div>
+      <button
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#carouselExampleCaptions"
+        data-bs-slide="prev"
+      >
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#carouselExampleCaptions"
+        data-bs-slide="next"
+      >
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+
+    <section class="categories-section">
+      <div class="container">
+        <h2 class="section-title">Explore Our Categories</h2>
+        <div class="row">
+          <div class="col-6 col-sm-6 col-md-6 col-lg-3">
+            <div class="category-item">
+              <img src="https://atushomes.com/assets/img/land.jpg" alt="Land" />
+              <p>Land</p>
+            </div>
+          </div>
+          <div class="col-6 col-sm-6 col-md-6 col-lg-3">
+            <div class="category-item">
+              <img
+                src="https://atushomes.com/assets/img/residential%20home.jpg"
+                alt="Residential Homes"
+              />
+              <p>Residential</p>
+            </div>
+          </div>
+          <div class="col-6 col-sm-6 col-md-6 col-lg-3">
+            <div class="category-item">
+              <img
+                src="https://atushomes.com/assets/img/commercial%20building.jpg"
+                alt="Commercial Buildings"
+              />
+              <p>Commercial</p>
+            </div>
+          </div>
+          <div class="col-6 col-sm-6 col-md-6 col-lg-3">
+            <div class="category-item">
+              <img
+                src="https://atushomes.com/assets/img/industrial%20building.jpg"
+                alt="Industrial Buildings"
+              />
+              <p>Industrial</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-properties-section py-5">
+      <div class="container">
+        <p
+          class="text-center"
+          style="color: var(--accent-color); font-weight: 500; font-size: 18px"
+        >
+          OUR PROJECT
+        </p>
+        <h2 class="section-heading">Featured Properties</h2>
+        <div class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card property-card h-100">
+              <div class="property-image position-relative">
+                <img
+                  src="https://atushomes.com/assets/img/property_image/property_672bc7b6e59dc9.19823974.jpg"
+                  class="card-img-top"
+                  alt="Modern Family Home"
+                />
+                <span class="price-tag">₦120,000,000</span>
+              </div>
+              <div class="card-body">
+                <a href="" class="btn sale-btn">For Sale</a>
+                <h5 class="card-title">Modern Family Home</h5>
+                <p class="card-location">
+                  <i class="bi bi-geo-alt"></i> Lagos, Nigeria
+                </p>
+                <div class="property-features">
+                  <div class="feature">
+                    <img src="img/icons8-bed-32.png" alt="Bedrooms" /> 4
+                  </div>
+                  <div class="feature">
+                    <img src="img/icons8-shower-32.png" alt="Bathrooms" /> 5
+                  </div>
+                  <div class="feature">
+                    <img src="img/icons8-door-30.png" alt="Area" /> 600.00
+                  </div>
+                </div>
+                <a href="#" class="btn view-btn">View Details</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card property-card h-100">
+              <div class="property-image position-relative">
+                <img
+                  src="https://atushomes.com/assets/img/property_image/property_672bc8e61e1573.34898016.jpg"
+                  class="card-img-top"
+                  alt="Luxury Apartment"
+                />
+                <span class="price-tag">₦85,000,000</span>
+              </div>
+              <div class="card-body">
+                <a href="" class="btn sale-btn">For Sale</a>
+                <h5 class="card-title">Luxury Apartment</h5>
+                <p class="card-location">
+                  <i class="bi bi-geo-alt"></i> Abuja, Nigeria
+                </p>
+                <div class="property-features">
+                  <div class="feature">
+                    <img src="img/icons8-bed-32.png" alt="Bedrooms" /> 3
+                  </div>
+                  <div class="feature">
+                    <img src="img/icons8-shower-32.png" alt="Bathrooms" /> 3
+                  </div>
+                  <div class="feature">
+                    <img src="img/icons8-door-30.png" alt="Area" /> 450.00
+                  </div>
+                </div>
+                <a href="#" class="btn view-btn">View Details</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card property-card h-100">
+              <div class="property-image position-relative">
+                <img
+                  src="https://atushomes.com/assets/img/property_image/property_672bc8e61e1573.34898016.jpg"
+                  class="card-img-top"
+                  alt="Commercial Space"
+                />
+                <span class="price-tag">₦200,000,000</span>
+              </div>
+              <div class="card-body">
+                <a href="" class="btn sale-btn">For Sale</a>
+                <h5 class="card-title">Commercial Space</h5>
+                <p class="card-location">
+                  <i class="bi bi-geo-alt"></i> Port Harcourt, Nigeria
+                </p>
+                <div class="property-features">
+                  <div class="feature">
+                    <img src="img/icons8-bed-32.png" alt="Bedrooms" /> 6
+                  </div>
+                  <div class="feature">
+                    <img src="img/icons8-shower-32.png" alt="Bathrooms" /> 4
+                  </div>
+                  <div class="feature">
+                    <img src="img/icons8-door-30.png" alt="Area" /> 800.00
+                  </div>
+                </div>
+                <a href="#" class="btn view-btn">View Details</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card property-card h-100">
+              <div class="property-image position-relative">
+                <img
+                  src="https://atushomes.com/assets/img/property_image/property_672bc8e61e1573.34898016.jpg"
+                  class="card-img-top"
+                  alt="Industrial Warehouse"
+                />
+                <span class="price-tag">₦150,000,000</span>
+              </div>
+              <div class="card-body">
+                <a href="" class="btn sale-btn">For Sale</a>
+                <h5 class="card-title">Industrial Warehouse</h5>
+                <p class="card-location">
+                  <i class="bi bi-geo-alt"></i> Ibadan, Nigeria
+                </p>
+                <div class="property-features">
+                  <div class="feature">
+                    <img src="img/icons8-bed-32.png" alt="Bedrooms" /> 2
+                  </div>
+                  <div class="feature">
+                    <img src="img/icons8-shower-32.png" alt="Bathrooms" /> 2
+                  </div>
+                  <div class="feature">
+                    <img src="img/icons8-door-30.png" alt="Area" /> 1200.00
+                  </div>
+                </div>
+                <a href="#" class="btn view-btn">View Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="#" class="btn view-all-btn">View All Properties</a>
+      </div>
+    </section>
+
+    <section id="home" class="hero">
+      <div class="container">
+        <h1>Atus Homes</h1>
+        <p>
+          Discover your dream property with our expert guidance and personalized
+          service. We're dedicated to helping you find the perfect home or
+          investment that suits your lifestyle. Your future awaits—let us help
+          make your real estate dreams a reality!
+        </p>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-5 mb-4 mb-md-0">
+            <img
+              class="img-fluid rounded shadow"
+              src="https://atushomes.com/assets/img/blogs.jpg"
+              alt="Atus Homes"
+            />
+          </div>
+
+          <div class="col-md-7">
+            <p class="lead">ABOUT US</p>
+            <h1>Atus Homes A Real Estate Company</h1>
+            <p class="text-muted">
+              Far far away, behind the word mountains, far from the countries
+              Vokalia and Consonantia, there live the blind texts. Separated
+              they live in Bookmarks right at the coast of the Semantics, a
+              large language ocean.
+            </p>
+
+            <div class="stats-container">
+              <div class="row text-center">
+                <div class="col-md-4 stat-item">
+                  <div class="stat-number">5</div>
+                  <div class="stat-label">Years of Experience</div>
+                </div>
+                <div class="col-md-4 stat-item">
+                  <div class="stat-number">150k+</div>
+                  <div class="stat-label">Total Properties</div>
+                </div>
+                <div class="col-md-4 stat-item">
+                  <div class="stat-number">100</div>
+                  <div class="stat-label">Qualified Realtors</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <img
+                class="img-fluid rounded shadow"
+                src="https://atushomes.com/assets/img/slide3.jpg"
+                alt="Luxury Homes"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="team-section">
+      <div class="container">
+        <p
+          class="text-center"
+          style="color: var(--accent-color); font-weight: 500; font-size: 18px"
+        >
+          TEAM MEMBERS
+        </p>
+        <h2 class="section-heading">Our Team</h2>
+        <p class="text-center mb-5" style="max-width: 700px; margin: 0 auto">
+          Meet our dedicated team of professionals committed to helping you find
+          your dream property. Together, we'll make your property ownership
+          journey smooth and rewarding!
+        </p>
+
+        <div class="row justify-content-center">
+          <div class="col-md-6 col-lg-4">
+            <div class="team-card">
+              <img
+                src="https://atushomes.com/assets/img/staff_image/Ismaila.jpeg"
+                alt="Ismaila Yusuf Atus"
+              />
+              <div class="team-info">
+                <h5>Ismaila Yusuf Atus</h5>
+                <p>MD/CEO</p>
+                <button class="team-btn">View Profile</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container">
+        <h1>Find the best place for living</h1>
+        <p>
+          Discover tips and insights to identify the ideal place for your next
+          home, considering factors like location, amenities, and lifestyle
+          preferences.
+        </p>
+        <button class="cta-btn">GET IN TOUCH</button>
+      </div>
+    </section>
+
+    <section class="testimonials-section">
+      <div class="container">
+        <h2 class="section-heading">Customer's Feedback</h2>
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <div class="card testimonial-card h-100">
+              <div class="card-body">
+                <p class="card-text">
+                  "I had an amazing experience! The team helped me find my dream
+                  home in Lagos, and I couldn't be happier with the service."
+                </p>
+                <p class="mt-3 mb-0 fw-bold">- Adebayo Johnson</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 mb-4">
+            <div class="card testimonial-card h-100">
+              <div class="card-body">
+                <p class="card-text">
+                  "Their personalized service made all the difference. I felt
+                  supported throughout the entire process of buying my first
+                  home."
+                </p>
+                <p class="mt-3 mb-0 fw-bold">- Chinwe Okoro</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 mb-4">
+            <div class="card testimonial-card h-100">
+              <div class="card-body">
+                <p class="card-text">
+                  "I highly recommend their services! They helped me navigate
+                  the market and find the best property within my budget."
+                </p>
+                <p class="mt-3 mb-0 fw-bold">- Emeka Nwankwo</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blog-section">
+      <div class="container">
+        <h2 class="section-heading">Latest Blog Posts</h2>
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <div class="card blog-card h-100">
+              <img
+                src="https://atushomes.com/assets/img/blog_image/blog_672c46f7471823.87026006.webp"
+                class="card-img-top"
+                alt="Blog Post"
+              />
+              <div class="card-body">
+                <p class="text-muted small">Atus Homes Admin - 2024-11-07</p>
+                <h5 class="card-title">
+                  The Ultimate Guide to Buying Your First Home
+                </h5>
+                <p class="card-text">
+                  Buying your first home is an exciting and overwhelming
+                  experience. Whether you're ready to leave the renting world
+                  behind or just looking for a new start, understanding the
+                  home-buying process is key...
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 mb-4">
+            <div class="card blog-card h-100">
+              <img
+                src="https://atushomes.com/assets/img/blog_image/blog_672c46f7471823.87026006.webp"
+                class="card-img-top"
+                alt="Blog Post"
+              />
+              <div class="card-body">
+                <p class="text-muted small">Atus Homes Admin - 2024-11-07</p>
+                <h5 class="card-title">
+                  Why Investing in Real Estate Is Still a Smart Move in 2024
+                </h5>
+                <p class="card-text">
+                  As we approach the end of 2024, the real estate market
+                  continues to attract investors looking for stable returns and
+                  long-term growth. In this blog post, we'll explore why
+                  investing in real estate remains...
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 mb-4">
+            <div class="card blog-card h-100">
+              <img
+                src="https://atushomes.com/assets/img/blog_image/blog_672cc6efcac479.51091262.png"
+                class="card-img-top"
+                alt="Blog Post"
+              />
+              <div class="card-body">
+                <p class="text-muted small">Atus Homes Admin - 2024-11-07</p>
+                <h5 class="card-title">Top Tips for First-Time Home Buyers</h5>
+                <p class="card-text">
+                  A helpful guide for first-time buyers navigating the real
+                  estate market, covering everything from budgeting to finding
+                  the right home and closing the deal.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-3 col-md-6 mb-4">
+            <h5>About Us</h5>
+            <p>
+              At Atus Homes, we empower clients to achieve their real estate
+              goals with integrity and exceptional service, building lasting
+              relationships and vibrant communities.
+            </p>
+          </div>
+
+          <div class="col-lg-2 col-md-6 mb-4">
+            <h5>Company</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="/about.php">About Us</a></li>
+              <li class="mb-2"><a href="/projects.php">Projects</a></li>
+              <li class="mb-2"><a href="/blogs.php">Blog</a></li>
+              <li class="mb-2"><a href="/contact.php">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-2 col-md-6 mb-4">
+            <h5>Quick Links</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="#">T&C</a></li>
+              <li class="mb-2"><a href="#">User's Guide</a></li>
+              <li class="mb-2"><a href="#">Support Center</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4">
+            <h5>Have a Question?</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <i class="bi bi-geo-alt me-2"></i>16, Ekoro Oruro, River Street,
+                Maitama, Abuja
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-geo-alt me-2"></i>33 Abike Sulieman, Lekki Phase
+                1, Lagos
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-telephone me-2"></i>+234 701 062 4445
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-envelope me-2"></i
+                ><a href="mailto:info@atushomes.com">info@atushomes.com</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-2 col-md-6 mb-4">
+            <h5>Subscribe</h5>
+            <form action="/subscribe" method="post">
+              <div class="mb-3">
+                <input
+                  type="email"
+                  class="form-control"
+                  name="email"
+                  placeholder="Your email"
+                  required
+                />
+              </div>
+              <button type="submit" class="sub">Subscribe</button>
+            </form>
+            <div class="mt-3">
+              <h6>Follow Us</h6>
+              <div class="social-icons">
+                <a href="https://facebook.com/atushomes" aria-label="Facebook"
+                  ><i class="bi bi-facebook"></i
+                ></a>
+                <a href="https://instagram.com/atushomes" aria-label="Instagram"
+                  ><i class="bi bi-instagram"></i
+                ></a>
+                <a href="https://twitter.com/atushomes" aria-label="Twitter"
+                  ><i class="bi bi-twitter"></i
+                ></a>
+                <a
+                  href="https://linkedin.com/company/atushomes"
+                  aria-label="LinkedIn"
+                  ><i class="bi bi-linkedin"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="copyright">
+          <p>&copy; 2024 Atus Homes. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
